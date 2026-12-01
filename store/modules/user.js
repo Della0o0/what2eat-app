@@ -53,6 +53,9 @@ const user = {
       const uuid = userInfo.uuid
       return new Promise((resolve, reject) => {
         login(username, password, code, uuid).then(res => {
+          if (typeof res.token !== 'string' || res.token.length === 0) {
+            throw new Error('登录响应缺少有效令牌')
+          }
           setToken(res.token)
           commit('SET_TOKEN', res.token)
           resolve()
@@ -67,20 +70,20 @@ const user = {
       return new Promise((resolve, reject) => {
         getInfo().then(res => {
           const user = res.user
-		  let avatar = user.avatar || ""
-		  if (!isHttp(avatar)) {
-            avatar = (isEmpty(avatar)) ? defAva : baseUrl + avatar
+          if (!user || typeof user.userId !== 'number' || typeof user.userName !== 'string'
+              || (user.avatar != null && typeof user.avatar !== 'string')
+              || !Array.isArray(res.roles) || !Array.isArray(res.permissions)) {
+            throw new Error('用户信息响应格式错误')
           }
-          const userid = (isEmpty(user) || isEmpty(user.userId)) ? "" : user.userId
-		  const username = (isEmpty(user) || isEmpty(user.userName)) ? "" : user.userName
-		  if (res.roles && res.roles.length > 0) {
-            commit('SET_ROLES', res.roles)
-            commit('SET_PERMISSIONS', res.permissions)
-          } else {
-            commit('SET_ROLES', ['ROLE_DEFAULT'])
+          // 后端头像允许为空或不返回；无头像时展示本地默认图。
+          let avatar = defAva
+          if (!isEmpty(user.avatar)) {
+            avatar = isHttp(user.avatar) ? user.avatar : baseUrl + user.avatar
           }
-          commit('SET_ID', userid)
-          commit('SET_NAME', username)
+          commit('SET_ROLES', res.roles)
+          commit('SET_PERMISSIONS', res.permissions)
+          commit('SET_ID', user.userId)
+          commit('SET_NAME', user.userName)
           commit('SET_AVATAR', avatar)
           resolve(res)
         }).catch(error => {
@@ -90,19 +93,24 @@ const user = {
     },
 
     // 退出系统
-    LogOut({ commit, state }) {
-      return new Promise((resolve, reject) => {
-        logout(state.token).then(() => {
-          commit('SET_TOKEN', '')
-          commit('SET_ROLES', [])
-          commit('SET_PERMISSIONS', [])
-          removeToken()
-          storage.clean()
-          resolve()
-        }).catch(error => {
-          reject(error)
-        })
-      })
+    ClearSession({ commit }) {
+      commit('SET_TOKEN', '')
+      commit('SET_ID', '')
+      commit('SET_NAME', '')
+      commit('SET_AVATAR', '')
+      commit('SET_ROLES', [])
+      commit('SET_PERMISSIONS', [])
+      removeToken()
+      storage.clean()
+    },
+
+    // 服务端退出失败也必须清理本机身份。
+    async LogOut({ dispatch }) {
+      try {
+        await logout()
+      } finally {
+        await dispatch('ClearSession')
+      }
     }
   }
 }

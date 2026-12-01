@@ -3,7 +3,7 @@
     <view class="logo-content align-center justify-center flex">
       <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
       </image>
-      <text class="title">若依移动端登录</text>
+      <text class="title">What2Eat登录</text>
     </view>
     <view class="login-form-content">
       <view class="input-item flex align-center">
@@ -17,24 +17,24 @@
       <view class="input-item flex align-center" style="width: 60%;margin: 0px;" v-if="captchaEnabled">
         <view class="iconfont icon-code icon"></view>
         <input v-model="loginForm.code" type="number" class="input" placeholder="请输入验证码" maxlength="4" />
-        <view class="login-code"> 
+        <view class="login-code">
           <image :src="codeUrl" @click="getCode" class="login-code-img"></image>
         </view>
       </view>
       <view class="action-btn">
-        <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
+        <button @click="handleLogin" :disabled="loggingIn" class="login-btn cu-btn block bg-blue lg round">登录</button>
       </view>
       <view class="reg text-center" v-if="register">
         <text class="text-grey1">没有账号？</text>
         <text @click="handleUserRegister" class="text-blue">立即注册</text>
       </view>
       <view class="xieyi text-center">
-        <text class="text-grey1">登录即代表同意</text>
-        <text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
-        <text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
+        <text class="text-grey1">开发联调版 · 账号密码登录</text>
+
+
       </view>
     </view>
-     
+
   </view>
 </template>
 
@@ -46,13 +46,14 @@
     data() {
       return {
         codeUrl: "",
+        loggingIn: false,
         captchaEnabled: true,
         // 用户注册开关
         register: false,
         globalConfig: getApp().globalData.config,
         loginForm: {
-          username: "admin",
-          password: "admin123",
+          username: "",
+          password: "",
           code: "",
           uuid: ""
         }
@@ -73,28 +74,22 @@
       handleUserRegister() {
         this.$tab.redirectTo(`/pages/register`)
       },
-      // 隐私协议
-      handlePrivacy() {
-        let site = this.globalConfig.appInfo.agreements[0]
-        this.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
-      },
-      // 用户协议
-      handleUserAgrement() {
-        let site = this.globalConfig.appInfo.agreements[1]
-        this.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
-      },
       // 获取图形验证码
       getCode() {
         getCodeImg().then(res => {
-          this.captchaEnabled = res.captchaEnabled === undefined ? true : res.captchaEnabled
+          this.captchaEnabled = res.captchaEnabled
           if (this.captchaEnabled) {
             this.codeUrl = 'data:image/gif;base64,' + res.img
             this.loginForm.uuid = res.uuid
           }
+        }).catch(() => {
+          this.codeUrl = ''
+          this.loginForm.uuid = ''
         })
       },
       // 登录方法
       async handleLogin() {
+        if (this.loggingIn) return
         if (this.loginForm.username === "") {
           this.$modal.msgError("请输入账号")
         } else if (this.loginForm.password === "") {
@@ -102,27 +97,24 @@
         } else if (this.loginForm.code === "" && this.captchaEnabled) {
           this.$modal.msgError("请输入验证码")
         } else {
+          this.loggingIn = true
           this.$modal.loading("登录中，请耐心等待...")
           this.pwdLogin()
         }
       },
-      // 密码登录
+      // 账号和用户资料均获取成功后才进入首页；失败时清理本地会话。
       async pwdLogin() {
-        this.$store.dispatch('Login', this.loginForm).then(() => {
-          this.$modal.closeLoading()
-          this.loginSuccess()
-        }).catch(() => {
-          if (this.captchaEnabled) {
-            this.getCode()
-          }
-        })
-      },
-      // 登录成功后，处理函数
-      loginSuccess(result) {
-        // 设置用户信息
-        this.$store.dispatch('GetInfo').then(res => {
+        try {
+          await this.$store.dispatch('Login', this.loginForm)
+          await this.$store.dispatch('GetInfo')
           this.$tab.reLaunch('/pages/index')
-        })
+        } catch (error) {
+          this.$store.dispatch('ClearSession')
+          if (this.captchaEnabled) this.getCode()
+        } finally {
+          this.loggingIn = false
+          this.$modal.closeLoading()
+        }
       }
     }
   }
@@ -183,20 +175,20 @@
         margin-top: 40px;
         height: 45px;
       }
-      
+
       .reg {
         margin-top: 15px;
       }
-      
+
       .xieyi {
         color: #333;
         margin-top: 20px;
       }
-      
+
       .login-code {
         height: 38px;
         float: right;
-      
+
         .login-code-img {
           height: 38px;
           position: absolute;

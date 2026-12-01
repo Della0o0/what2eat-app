@@ -1,8 +1,8 @@
 {
-    "name" : "若依移动端",
-    "appid" : "__UNI__25A9D80",
-    "description" : "",
-    "versionName" : "1.2.0",
+    "name" : "What2Eat",
+    "appid" : "",
+    "description" : "What2Eat 今天吃什么",
+    "versionName" : "0.1.0",
     "versionCode" : "100",
     "transformPx" : false,
     "app-plus" : {
@@ -41,7 +41,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxccd7e2a0911b3397",
+        "appid" : "wxfb84d55e8e088c30",
         "setting" : {
             "urlCheck" : false,
             "es6" : false,
@@ -60,7 +60,7 @@
             "port" : 9090,
             "https" : false
         },
-        "title" : "RuoYi-App",
+        "title" : "What2Eat",
         "router" : {
             "mode" : "hash",
             "base" : "./"

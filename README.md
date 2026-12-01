@@ -1,51 +1,45 @@
-<p align="center">
-	<img alt="logo" src="https://oscimg.oschina.net/oscnet/up-43e3941654fa3054c9684bf53d1b1d356a1.png">
-</p>
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">RuoYi v1.2.0</h1>
-<h4 align="center">基于UniApp开发的轻量级移动端框架</h4>
-<p align="center">
-	<a href="https://gitee.com/y_project/RuoYi-App/stargazers"><img src="https://gitee.com/y_project/RuoYi-App/badge/star.svg?theme=dark"></a>
-	<a href="https://gitee.com/y_project/RuoYi-App"><img src="https://img.shields.io/badge/RuoYi-v1.2.0-brightgreen.svg"></a>
-	<a href="https://gitee.com/y_project/RuoYi-App/blob/master/LICENSE"><img src="https://img.shields.io/github/license/mashape/apistatus.svg"></a>
-</p>
+# What2Eat App
 
-## 平台简介
+What2Eat 移动端，基于 uni-app、Vue 2、Vuex 和内置 uni-ui。当前为开发联调基础工程，尚未实现独立饭友身份、微信登录、餐桌及采购清单。
 
-RuoYi App 移动解决方案，采用uniapp框架，一份代码多终端适配，同时支持APP、小程序、H5！实现了与[RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue)、[RuoYi-Cloud](https://gitee.com/y_project/RuoYi-Cloud)完美对接的移动解决方案！目前已经实现登录、我的、工作台、编辑资料、头像修改、密码修改、常见问题、关于我们等基础功能。
+## 代码仓库
 
-* 提供了 [RuoYi-App-Vue2](https://gitee.com/y_project/RuoYi-App) 和 [RuoYi-App-Vue3](https://gitee.com/y_project/RuoYi-App/tree/vue3) 两个版本，分别基于 Vue2/Vuex 和 Vue3/Pinia 技术栈，以满足不同项目的技术选型需求。
-* 配套后端代码仓库地址[RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue) 或 [RuoYi-Cloud](https://github.com/yangzongzhuan/RuoYi-Cloud) 版本。
-* 应用框架基于[uniapp](https://uniapp.dcloud.net.cn/)，支持小程序、H5、Android和IOS。
-* 前端组件采用[uni-ui](https://github.com/dcloudio/uni-ui)，全端兼容的高性能UI框架。
-* 阿里云折扣场：[点我进入](http://aly.ruoyi.vip)，腾讯云秒杀场：[点我进入](http://txy.ruoyi.vip)&nbsp;&nbsp;
+- 移动端：https://github.com/Della0o0/what2eat-app.git
+- 管理端：https://github.com/Della0o0/what2eat-admin.git
+- 后端：https://github.com/Della0o0/what2eat-server.git
 
+当前拉取的移动端为 Vue 2 版本；管理端为 Vue 3 + TypeScript。二者通过 HTTP 接口连接后端，不要求使用同一 Vue 版本，本次未进行技术栈迁移。
 
-## 技术文档
+## 本地运行
 
-- 官网网站：[http://ruoyi.vip](http://ruoyi.vip)
-- 文档地址：[http://doc.ruoyi.vip](http://doc.ruoyi.vip)
-- H5页体验：[http://h5.ruoyi.vip](http://h5.ruoyi.vip)
-- QQ交流群： ①133713780(满)、②146013835(满)、③189091635
-- 小程序体验
+1. 启动 MySQL、Redis 和 `what2eat-server`，后端默认监听 8080。
+2. 用 HBuilderX 导入本目录；这是 HBuilderX 工程，当前不提供 `npm run dev`。
+3. 检查 `config.js` 中 `baseUrl`，默认 `http://localhost:8080`，已移除演示服务器地址。
+4. HBuilderX 选择“运行 → 运行到浏览器 → Chrome”，H5 配置端口为 9090，以实际运行输出为准；端口占用时可能使用相邻端口。
+5. 输入自己的后台测试账号及图形验证码登录；页面不再预填账号密码。
 
-<img src="https://oscimg.oschina.net/oscnet/up-26c76dc90b92acdbd9ac8cd5252f07c8ad9.jpg" alt="小程序演示"/>
- 
-## 演示图
+真机上的 `localhost` 指手机自身，需将 `baseUrl` 改为电脑局域网 IP，并保证手机和电脑同网且能访问 8080。微信小程序正式环境需要合法 HTTPS 域名。
 
-<table>
-    <tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-21f6f842fdc94540469b4eb43fdadbaf7f8.png"/></td>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-a6f23cf9a371a30165e135eff6d9ae89a9d.png"/></td>
-		<td><img src="https://oscimg.oschina.net/oscnet/up-ff5f62016bf6624c1ff27eee57499dccd44.png"/></td>
-    </tr>
-	<tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-b9a582fdb26ec69d407fabd044d2c8494df.png"/></td>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-96427ee08fca29d77934cfc8d1b1a637cef.png"/></td>
-		<td><img src="https://oscimg.oschina.net/oscnet/up-5fdadc582d24cccd7727030d397b63185a3.png"/></td>
-    </tr>
-	<tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-0a36797b6bcc50c36d40c3c782665b89efc.png"/></td>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-d77995cc00687cedd00d5ac7d68a07ea276.png"/></td>
-		<td><img src="https://oscimg.oschina.net/oscnet/up-fa8f5ab20becf59b4b38c1b92a9989e7109.png"/></td>
-    </tr>
-</table>
+`manifest.json` 中继承自演示项目的 DCloud AppID 和微信 AppID 已清空。运行微信小程序前填写自己的微信 AppID；App 原生打包等场景需配置自己的 DCloud AppID。微信 AppSecret 只应保存在后端受保护配置中。
+
+本次 HBuilderX 的 H5 开发编译已通过；发行构建被本机未登录 DCloud 的状态阻塞，未执行云端发布。微信开发者工具和手机真机尚未验证。
+
+## 登录边界
+
+当前移动端与管理端共用 `/captchaImage`、`/login`、`/getInfo`、`/logout` 及后台 `sys_user` 身份体系。移动端本地使用 `What2Eat-App-Token`，管理端使用 `Admin-Token`；登录后各自持有独立令牌，但令牌权限仍来自同一套后台角色。
+
+因此当前可以验证后台账号登录链路，不能作为面向普通用户的微信登录交付。下一步应开发独立饭友身份和凭证，隔离管理员权限及个人业务数据。
+
+保留的注册模板调用后台 `/register`，受后台注册开关控制；它创建系统账号，不是饭友注册，登录页默认不展示注册入口。
+
+正式用户协议和隐私政策尚未提供，已移除演示站协议链接及虚假的“同意”声明。上线前需要配置本项目实际政策及对应流程。
+
+## 验证
+
+```sh
+node scripts/verify-login.cjs
+```
+
+覆盖请求与上传的响应契约、鉴权头、匿名请求、HTTP 错误、业务错误、401 清理及登录路由。三端登录审查及真实联调记录见 [docs/login-integration.md](docs/login-integration.md)。
+
+原始许可与来源说明分别保存在 `LICENSE` 和 `UPSTREAM_NOTICE.md`；第三方 `uni_modules` 保留原名与许可。

@@ -1,70 +1,58 @@
 import store from '@/store'
-import config from '@/config'
+import appConfig from '@/config'
 import { getToken } from '@/utils/auth'
-import errorCode from '@/utils/errorCode'
-import { toast, showConfirm, tansParams } from '@/utils/common'
+import { toast } from '@/utils/common'
 
-let timeout = 10000
-const baseUrl = config.baseUrl
-
-const upload = config => {
-  // 是否需要设置 token
-  const isToken = (config.headers || {}).isToken === false
-  config.header = config.header || {}
-  if (getToken() && !isToken) {
-    config.header['Authorization'] = 'Bearer ' + getToken()
-  }
-  // get请求映射params参数
-  if (config.params) {
-    let url = config.url + '?' + tansParams(config.params)
-    url = url.slice(0, -1)
-    config.url = url
-  }
-  return new Promise((resolve, reject) => {
-      uni.uploadFile({
-        timeout: config.timeout || timeout,
-        url: baseUrl + config.url,
-        filePath: config.filePath,
-        name: config.name || 'file',
-        header: config.header,
-        formData: config.formData,
-        success: (res) => {
-          let result = JSON.parse(res.data)
-          const code = result.code || 200
-          const msg = errorCode[code] || result.msg || errorCode['default']
-          if (code === 200) {
-            resolve(result)
-          } else if (code == 401) {
-            showConfirm("登录状态已过期，您可以继续留在该页面，或者重新登录?").then(res => {
-              if (res.confirm) {
-                store.dispatch('LogOut').then(res => {
-                  uni.reLaunch({ url: '/pages/login/login' })
-                })
-              }
-            })
-            reject('无效的会话，或者会话已过期，请重新登录。')
-          } else if (code === 500) {
-            toast(msg)
-            reject('500')
-          } else if (code !== 200) {
-            toast(msg)
-            reject(code)
-          }
-        },
-        fail: (error) => {
-          let { message } = error
-          if (message == 'Network Error') {
-            message = '后端接口连接异常'
-          } else if (message.includes('timeout')) {
-            message = '系统接口请求超时'
-          } else if (message.includes('Request failed with status code')) {
-            message = '系统接口' + message.substr(message.length - 3) + '异常'
-          }
-          toast(message)
-          reject(error)
-        }
-      })
+// 上传同样遵循 code/msg 契约，401 后使用与普通请求一致的登录地址。
+const upload = options => new Promise((resolve, reject) => {
+  const header = { ...options.header }
+  const anonymous = options.headers !== undefined && options.headers.isToken === false
+  if (getToken() && !anonymous) header.Authorization = 'Bearer ' + getToken()
+  uni.uploadFile({
+    timeout: options.timeout === undefined ? 10000 : options.timeout,
+    url: appConfig.baseUrl + options.url,
+    filePath: options.filePath,
+    name: options.name === undefined ? 'file' : options.name,
+    header,
+    formData: options.formData,
+    success(res) {
+      let body
+      try {
+        body = JSON.parse(res.data)
+      } catch (error) {
+        toast('上传响应格式错误')
+        reject(error)
+        return
+      }
+      if (res.statusCode === 401 || (body && body.code === 401)) {
+        store.dispatch('ClearSession')
+        uni.reLaunch({ url: '/pages/login' })
+        reject(new Error('登录状态已失效，请重新登录'))
+        return
+      }
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        const message = `上传失败（HTTP ${res.statusCode}）`
+        toast(message)
+        reject(new Error(message))
+        return
+      }
+      if (!body || typeof body.code !== 'number' || typeof body.msg !== 'string') {
+        toast('上传响应格式错误')
+        reject(new Error('上传响应格式错误'))
+        return
+      }
+      if (body.code !== 200) {
+        toast(body.msg)
+        reject(new Error(body.msg))
+        return
+      }
+      resolve(body)
+    },
+    fail(error) {
+      toast('上传失败，请检查网络')
+      reject(error)
+    }
   })
-}
+})
 
 export default upload

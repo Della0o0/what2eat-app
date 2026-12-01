@@ -114,7 +114,7 @@
         this.$tab.navigateTo('/pages/mine/about/index')
       },
       handleJiaoLiuQun() {
-        this.$modal.showToast('QQ群：①133713780(满)、②146013835(满)、③189091635')
+        this.$modal.showToast('What2Eat 交流渠道暂未开放')
       },
       handleBuilding() {
         this.$modal.showToast('模块建设中~')

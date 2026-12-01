@@ -21,19 +21,13 @@
       return {
         list: [{
             icon: 'iconfont icon-github',
-            title: '若依问题',
+            title: 'What2Eat 使用说明',
             childList: [{
-              title: '若依开源吗？',
-              content: '开源'
+              title: '目前如何登录？',
+              content: '当前为开发联调版，使用本地 What2Eat 后台账号和验证码登录。独立饭友身份及微信登录尚未实现。'
             }, {
-              title: '若依可以商用吗？',
-              content: '可以'
-            }, {
-              title: '若依官网地址多少？',
-              content: 'http://ruoyi.vip'
-            }, {
-              title: '若依文档地址多少？',
-              content: 'http://doc.ruoyi.vip'
+              title: '如何查看项目代码？',
+              content: '请在“关于我们”中查看 What2Eat 移动端仓库。'
             }]
           },
           {

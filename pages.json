@@ -12,7 +12,7 @@
   }, {
     "path": "pages/index",
     "style": {
-      "navigationBarTitleText": "若依移动端框架",
+      "navigationBarTitleText": "What2Eat",
       "navigationStyle": "custom"
     }
   }, {
@@ -96,7 +96,7 @@
   },
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "RuoYi",
+    "navigationBarTitleText": "What2Eat",
     "navigationBarBackgroundColor": "#FFFFFF"
   }
 }

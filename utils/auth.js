@@ -1,4 +1,4 @@
-const TokenKey = 'App-Token'
+const TokenKey = 'What2Eat-App-Token'
 
 export function getToken() {
   return uni.getStorageSync(TokenKey)

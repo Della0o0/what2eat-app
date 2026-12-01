@@ -49,9 +49,9 @@
       },
       handleLogout() {
         this.$modal.confirm('确定注销并退出系统吗？').then(() => {
-          this.$store.dispatch('LogOut').then(() => {}).finally(()=>{
-            this.$tab.reLaunch('/pages/index')
-          })
+          // 无论远端退出是否成功，本地身份均已清理，返回登录页。
+          const backToLogin = () => this.$tab.reLaunch('/pages/login')
+          this.$store.dispatch('LogOut').then(backToLogin, backToLogin)
         })
       }
     }
