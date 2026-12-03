@@ -1,96 +1,121 @@
 {
-  "pages": [{
-    "path": "pages/login",
-    "style": {
-      "navigationBarTitleText": "登录"
+  "pages": [
+    {
+      "path": "pages/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "What2Eat"
+      }
+    },
+    {
+      "path": "pages/dishes/index",
+      "style": {
+        "navigationBarTitleText": "菜品"
+      }
+    },
+    {
+      "path": "pages/notes/index",
+      "style": {
+        "navigationBarTitleText": "食记"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/mine/about/index",
+      "style": {
+        "navigationBarTitleText": "关于与隐私说明"
+      }
+    },
+    {
+      "path": "pages/meals/preferences",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "搭配设置"
+      }
+    },
+    {
+      "path": "pages/meals/table",
+      "style": {
+        "navigationBarTitleText": "我的餐桌"
+      }
+    },
+    {
+      "path": "pages/meals/choices",
+      "style": {
+        "navigationBarTitleText": "自选加菜"
+      }
+    },
+    {
+      "path": "pages/meals/recipe",
+      "style": {
+        "navigationBarTitleText": "本桌菜谱"
+      }
+    },
+    {
+      "path": "pages/meals/shopping",
+      "style": {
+        "navigationBarTitleText": "采购清单"
+      }
+    },
+    {
+      "path": "pages/meals/cooking",
+      "style": {
+        "navigationBarTitleText": "做饭"
+      }
+    },
+    {
+      "path": "pages/meals/cooking-note",
+      "style": {
+        "navigationBarTitleText": "个人备注"
+      }
+    },
+    {
+      "path": "pages/meals/cooking-timer",
+      "style": {
+        "navigationBarTitleText": "计时"
+      }
+    },
+    {
+      "path": "pages/meals/collection",
+      "style": {
+        "navigationBarTitleText": "我的餐桌收藏"
+      }
     }
-  }, {
-    "path": "pages/register",
-    "style": {
-      "navigationBarTitleText": "注册"
-    }
-  }, {
-    "path": "pages/index",
-    "style": {
-      "navigationBarTitleText": "What2Eat",
-      "navigationStyle": "custom"
-    }
-  }, {
-    "path": "pages/work/index",
-    "style": {
-      "navigationBarTitleText": "工作台"
-    }
-  }, {
-    "path": "pages/mine/index",
-    "style": {
-      "navigationBarTitleText": "我的"
-    }
-  }, {
-    "path": "pages/mine/avatar/index",
-    "style": {
-      "navigationBarTitleText": "修改头像"
-    }
-  }, {
-    "path": "pages/mine/info/index",
-    "style": {
-      "navigationBarTitleText": "个人信息"
-    }
-  }, {
-    "path": "pages/mine/info/edit",
-    "style": {
-      "navigationBarTitleText": "编辑资料"
-    }
-  }, {
-    "path": "pages/mine/pwd/index",
-    "style": {
-      "navigationBarTitleText": "修改密码"
-    }
-  }, {
-    "path": "pages/mine/setting/index",
-    "style": {
-      "navigationBarTitleText": "应用设置"
-    }
-  }, {
-    "path": "pages/mine/help/index",
-    "style": {
-      "navigationBarTitleText": "常见问题"
-    }
-  }, {
-    "path": "pages/mine/about/index",
-    "style": {
-      "navigationBarTitleText": "关于我们"
-    }
-  }, {
-    "path": "pages/common/webview/index",
-    "style": {
-      "navigationBarTitleText": "浏览网页"
-    }
-  }, {
-    "path": "pages/common/textview/index",
-    "style": {
-      "navigationBarTitleText": "浏览文本"
-    }
-  }],
+  ],
   "tabBar": {
-    "color": "#000000",
-    "selectedColor": "#000000",
-    "borderStyle": "white",
+    "color": "#888888",
+    "selectedColor": "#222222",
+    "borderStyle": "black",
     "backgroundColor": "#ffffff",
-    "list": [{
+    "list": [
+      {
         "pagePath": "pages/index",
-        "iconPath": "static/images/tabbar/home.png",
-        "selectedIconPath": "static/images/tabbar/home_.png",
-        "text": "首页"
-      }, {
-        "pagePath": "pages/work/index",
-        "iconPath": "static/images/tabbar/work.png",
-        "selectedIconPath": "static/images/tabbar/work_.png",
-        "text": "工作台"
-      }, {
+        "text": "整饭",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/dishes/index",
+        "text": "菜品",
+        "iconPath": "static/tab/dishes.png",
+        "selectedIconPath": "static/tab/dishes-active.png"
+      },
+      {
+        "pagePath": "pages/notes/index",
+        "text": "食记",
+        "iconPath": "static/tab/notes.png",
+        "selectedIconPath": "static/tab/notes-active.png"
+      },
+      {
         "pagePath": "pages/mine/index",
-        "iconPath": "static/images/tabbar/mine.png",
-        "selectedIconPath": "static/images/tabbar/mine_.png",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "static/tab/mine.png",
+        "selectedIconPath": "static/tab/mine-active.png"
       }
     ]
   },

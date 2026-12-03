@@ -1,0 +1,22 @@
+.prototype-page { box-sizing: border-box; min-height: 100vh; padding: 0 20px 24px; background: #fafafa; color: #333; font-size: 14px; line-height: 1.5; }
+.prototype-page text { overflow-wrap: anywhere; }
+.prototype-header { height: 64px; display: flex; align-items: center; border-bottom: 1px solid #e6e6e6; font-size: 20px; gap: 24px; }
+.back { font-size: 28px; padding: 4px 8px 4px 0; }
+.label { display: block; margin: 0 0 12px; font-size: 17px; line-height: 24px; font-weight: 400; }
+.muted { color: #777; font-size: 13px; display: block; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 10px; }
+.chip { box-sizing: border-box; padding: 0 6px; margin: 0; min-width: 0; height: 44px; line-height: 42px; border: 1px solid #ddd; background: white; color: #333; border-radius: 6px; font-size: 14px; font-weight: 400; }
+.chip::after, .action::after { border: none; }
+.chip.selected { color: white; background: #333; border-color: #aaa; }
+.chip[disabled], .action[disabled] { color: #aaa; background: #f4f4f4; border-color: #ddd; }
+.action { margin: 0; padding: 0 12px; border-radius: 6px; min-width: 0; font-size: 14px; height: 44px; line-height: 42px; border: 1px solid #ddd; background: #fff; color: #333; }
+.action.primary { color: white; background: #333; }
+.actions { display: flex; gap: 12px; }.actions .action { flex: 1; }
+.feedback { padding: 12px 0; color: #777; font-size: 13px; }.error { color: #a34132; }
+.overlay { position: fixed; z-index: 999; inset: 0; background: rgba(0,0,0,.3); display: flex; align-items: flex-end; }
+.sheet { box-sizing: border-box; width: 100%; padding: 14px 20px 24px; background: #fff; border-radius: 8px 8px 0 0; max-height: 78vh; overflow-y: auto; }
+.sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 18px; }
+.sheet-header .chip { height: 36px; line-height: 34px; padding: 0 16px; }
+.people-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px 10px; }
+.field { height: 38px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 6px; padding: 0 12px; background: white; font-size: 14px; }
+@media (max-width: 350px) { .prototype-page { padding-left: 16px; padding-right: 16px; }.grid { gap: 8px 6px; }.chip { font-size: 12px; } }

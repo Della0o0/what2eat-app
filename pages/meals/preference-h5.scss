@@ -1,0 +1,13 @@
+// Figma C01 原始矢量底板按实际控件区域铺设；文字和交互保持原生控件。
+.prototype-page { background-image: url('~@/static/prototype/c01/page.svg'); background-size: 100% 100%; }
+.prototype-header { background: url('~@/static/prototype/c01/divider.svg') left bottom / 100% 1px no-repeat; border-bottom: 0; }
+.chip { background-image: url('~@/static/prototype/c01/chip.svg'); background-size: 100% 100%; border: 0; }
+.chip.selected { background-image: url('~@/static/prototype/c01/chip-selected.svg'); }
+.chip[disabled] { background-image: url('~@/static/prototype/c01/people-disabled.svg'); }
+.action.primary { background-image: url('~@/static/prototype/c01/generate.svg'); background-size: 100% 100%; border: 0; }
+.action[disabled] { background-image: none; }
+.people-row .chip.selected { background-image: url('~@/static/prototype/c01/people-selected.svg'); }
+.people-row .chip:last-child { background-image: url('~@/static/prototype/c01/more.svg'); }
+
+
+.chip,.chip.selected,.chip[disabled],.action.primary { background-size: 100% 100%; background-repeat: no-repeat; }
